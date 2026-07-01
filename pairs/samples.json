@@ -1,0 +1,189 @@
+{
+  "by_crop": [
+    {
+      "image": "RAIL-Dataset-Images/id_11gglx.jpg",
+      "image_raw": "RAIL-Dataset-Images/id_11gglx.jpg",
+      "crop": "maize",
+      "pairs": [
+        {
+          "type": "identification",
+          "question": "What disease is on my corn leaves?",
+          "answer": "You have Corn Common Rust and Corn Cercospora Leaf Spot. Look for reddish-brown spots on top (Rust) and yellowish angular spots with gray centers (Cercospora).",
+          "question_tw": null
+        },
+        {
+          "type": "action",
+          "question": "How do I treat these spots?",
+          "answer": "Prune infected leaves to improve airflow. Apply a fungicide like chlorothalonil to the affected areas shown below.",
+          "question_tw": null
+        },
+        {
+          "type": "prevention",
+          "question": "What to do next season?",
+          "answer": "Remove crop residue after harvest and plant resistant varieties to reduce infection pressure in your field.",
+          "question_tw": null
+        }
+      ]
+    },
+    {
+      "image": "RAIL-Dataset-Images/id_11siot.jpg",
+      "image_raw": "RAIL-Dataset-Images/id_11siot.jpg",
+      "crop": "pepper",
+      "pairs": [
+        {
+          "type": "identification",
+          "question": "My pepper leaves are starting to curl and look a bit wrinkled at the top. What is causing this?",
+          "answer": "This is Pepper Leaf Curl disease, which is very common in Ghana. If you look closely at the young leaves in the upper center of the plant, you can see they are starting to curl upwards, wrinkle, and look slightly puckered. This viral disease is transmitted by tiny white insects called whiteflies.",
+          "question_tw": null
+        },
+        {
+          "type": "action",
+          "question": "What should I do immediately to stop this leaf curl from spreading to my other pepper plants?",
+          "answer": "Because this is a viral infection, there is no chemical cure once the plant is infected. Since the symptoms are still mild, immediately uproot and safely bury or burn any heavily distorted plants to reduce the virus source. Spray the remaining plants with a neem seed extract solution or an approved insecticide to control the whiteflies that spread the virus.",
+          "question_tw": null
+        },
+        {
+          "type": "prevention",
+          "question": "How can I prevent this leaf curl disease in my next pepper farm?",
+          "answer": "To prevent this in your next crop, always use certified disease-resistant pepper varieties. Protect your seedlings in the nursery by covering them with insect-proof nylon nets to keep whiteflies away. Practice crop rotation with non-host crops like maize or cassava, and keep the farm free of weeds which can harbor the virus and its insect vectors.",
+          "question_tw": null
+        }
+      ]
+    },
+    {
+      "image": "RAIL-Dataset-Images/id_11zffz.jpg",
+      "image_raw": "RAIL-Dataset-Images/id_11zffz.jpg",
+      "crop": "tomato",
+      "pairs": [
+        {
+          "type": "identification",
+          "question": "What disease is affecting my tomato leaves?",
+          "answer": "This looks like Early Blight, caused by a fungus called Alternaria solani. Look for dark brown spots with concentric rings on older leaves.",
+          "question_tw": null
+        },
+        {
+          "type": "action",
+          "question": "How do I treat the infected leaves now?",
+          "answer": "Remove the most affected lower leaves to reduce fungal spread. Apply a fungicide like chlorothalonil or copper-based spray, and ensure good air circulation.",
+          "question_tw": null
+        },
+        {
+          "type": "prevention",
+          "question": "How can I stop this next season?",
+          "answer": "Practice crop rotation so tomatoes don't grow in the same spot for two years. Use resistant varieties and avoid overhead watering to keep leaves dry.",
+          "question_tw": null
+        }
+      ]
+    }
+  ],
+  "extra": [
+    {
+      "image_raw": "RAIL-Dataset-Images/id_229f3k.jpg",
+      "image": "",
+      "crop": "maize",
+      "type": "prevention",
+      "question": "How do I prevent this disease in future seasons?",
+      "answer": "Plant resistant maize varieties and rotate crops with legumes or non-hosts. Bury crop residue using tillage to kill the fungus over winter.",
+      "question_tw": null
+    },
+    {
+      "image_raw": "RAIL-Dataset-Images/id_6aa259.jpg",
+      "image": "",
+      "crop": "pepper",
+      "type": "action",
+      "question": "How do I treat this disease right now?",
+      "answer": "Improve drainage immediately as the pathogen needs waterlogged conditions to thrive. Remove and destroy infected plants at the first sign of outbreak.",
+      "question_tw": null
+    },
+    {
+      "image_raw": "RAIL-Dataset-Images/id_1v5awt.jpg",
+      "image": "",
+      "crop": "tomato",
+      "type": "prevention",
+      "question": "How can I stop this from happening next season?",
+      "answer": "Rotate crops away from tomato, potato, pepper, and eggplant for at least 3 years and use certified disease-free transplants.",
+      "question_tw": null
+    },
+    {
+      "image_raw": "RAIL-Dataset-Images/id_57j7bz.jpg",
+      "image": "",
+      "crop": "pepper",
+      "type": "identification",
+      "question": "I see yellow spots on my pepper leaves. What is this?",
+      "answer": "This is Pepper Leaf Mosaic, showing mottled light and dark green patches on leaves.",
+      "question_tw": null
+    },
+    {
+      "image_raw": "RAIL-Dataset-Images/id_1csdxd.jpg",
+      "image": "",
+      "crop": "tomato",
+      "type": "action",
+      "question": "What should I do if my plants look fine?",
+      "answer": "Continue regular watering and check for pests like aphids or spider mites which can weaken healthy plants. Ensure good air circulation around the leaves to prevent future issues.",
+      "question_tw": null
+    },
+    {
+      "image_raw": "RAIL-Dataset-Images/id_1bjbim.jpg",
+      "image": "",
+      "crop": "pepper",
+      "type": "prevention",
+      "question": "How can I stop this from happening next season?",
+      "answer": "Use certified disease-free seeds and treat them with hot water before planting. Practice crop rotation away from tomatoes or eggplants for at least two years.",
+      "question_tw": null
+    },
+    {
+      "image_raw": "RAIL-Dataset-Images/id_1x29p5.jpg",
+      "image": "",
+      "crop": "pepper",
+      "type": "prevention",
+      "question": "What should I do for next season's planting?",
+      "answer": "Use certified, disease-free seeds or treat them with hot water. Practice crop rotation and use drip irrigation to keep leaves dry.",
+      "question_tw": null
+    },
+    {
+      "image_raw": "RAIL-Dataset-Images/id_379j8c.jpg",
+      "image": "",
+      "crop": "pepper",
+      "type": "action",
+      "question": "What do I do if I find infected plants today?",
+      "answer": "There is no chemical cure, so remove infected plants immediately and do not compost them to stop the spread.",
+      "question_tw": null
+    },
+    {
+      "image_raw": "RAIL-Dataset-Images/id_3c174b.jpg",
+      "image": "",
+      "crop": "maize",
+      "type": "action",
+      "question": "How do I treat this infection right now?",
+      "answer": "Remove and destroy severely infected lower leaves to reduce spore spread. Apply fungicides like chlorothalonil or azoxystrobin when disease appears.",
+      "question_tw": null
+    },
+    {
+      "image_raw": "RAIL-Dataset-Images/id_5xqaqd.jpg",
+      "image": "",
+      "crop": "pepper",
+      "type": "prevention",
+      "question": "How can I stop this next season?",
+      "answer": "Use certified disease-free seeds and treat them with hot water before planting. Rotate crops away from tomatoes or eggplants for at least two years.",
+      "question_tw": null
+    },
+    {
+      "image_raw": "RAIL-Dataset-Images/id_1b2taj.jpg",
+      "image": "",
+      "crop": "maize",
+      "type": "identification",
+      "question": "What is this yellow streaking on my maize leaves?",
+      "answer": "This is Corn Streak virus, caused by leafhoppers. Look for small pale spots turning into long yellow streaks along the veins.",
+      "question_tw": null
+    },
+    {
+      "image_raw": "RAIL-Dataset-Images/id_6ft7zo.jpg",
+      "image": "",
+      "crop": "tomato",
+      "type": "identification",
+      "question": "What disease is causing these brown spots on my tomato leaves?",
+      "answer": "This looks like Late Blight. Look for irregular dark green water-soaked spots that turn purple-brown and oily-looking blotches.",
+      "question_tw": null
+    }
+  ]
+}

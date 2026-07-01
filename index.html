@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GhanaAgriVQA — Detection + Advisory AI for Smallholder Farmers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green-50: #f0fdf4;
+      --green-100: #dcfce7;
+      --green-200: #bbf7d0;
+      --green-300: #86efac;
+      --green-500: #22c55e;
+      --green-600: #16a34a;
+      --green-700: #15803d;
+      --green-800: #166534;
+      --green-900: #14532d;
+      --earth-300: #fde047;
+      --earth-500: #d97706;
+      --slate-50: #f8fafc;
+      --slate-100: #f1f5f9;
+      --slate-200: #e2e8f0;
+      --slate-300: #cbd5e1;
+      --slate-400: #94a3b8;
+      --slate-500: #64748b;
+      --slate-600: #475569;
+      --slate-700: #334155;
+      --slate-800: #1e293b;
+      --slate-900: #0f172a;
+      --white: #ffffff;
+      --radius: 12px;
+      --shadow: 0 4px 24px rgba(0,0,0,0.06);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--white);
+      color: var(--slate-800);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4 { line-height: 1.2; font-weight: 700; }
+    h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+    .section-subtitle {
+      text-align: center;
+      color: var(--slate-500);
+      font-size: 1.1rem;
+      max-width: 640px;
+      margin: 0 auto 3rem;
+    }
+    a { color: var(--green-700); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+    section { padding: 5rem 0; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--slate-200);
+      z-index: 100;
+    }
+    nav .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    nav .logo { font-weight: 800; font-size: 1.15rem; color: var(--green-800); }
+    nav .logo span { color: var(--earth-500); }
+    nav .links { display: flex; gap: 1.5rem; align-items: center; }
+    nav .links a { color: var(--slate-600); font-size: 0.9rem; font-weight: 500; }
+    nav .links a:hover { color: var(--green-700); text-decoration: none; }
+    .nav-cta {
+      background: var(--green-700);
+      color: var(--white) !important;
+      padding: 0.5rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+    .nav-cta:hover { background: var(--green-800); text-decoration: none !important; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(135deg, var(--green-900) 0%, #0a2f1d 50%, #051b0f 100%);
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+      padding-top: 64px;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(34,197,94,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 50%, rgba(217,119,6,0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero .container { position: relative; z-index: 1; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      padding: 0.35rem 1rem;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      color: var(--green-300);
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.5px;
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 900;
+      line-height: 1.1;
+    }
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--green-300), var(--earth-300));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+      color: rgba(255,255,255,0.7);
+      max-width: 580px;
+      margin: 1.5rem 0 2.5rem;
+    }
+    .hero-em {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 1rem 1.5rem;
+      margin: 2rem 0;
+      display: inline-block;
+    }
+    .hero-em strong { color: var(--green-300); }
+    .hero-em span { color: #60a5fa; }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 2rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: all 0.2s;
+      border: none;
+      cursor: pointer;
+      text-decoration: none !important;
+    }
+    .btn-primary { background: var(--green-500); color: var(--green-900); }
+    .btn-primary:hover { background: var(--green-300); transform: translateY(-1px); }
+    .btn-outline { background: transparent; color: var(--white); border: 1.5px solid rgba(255,255,255,0.25); }
+    .btn-outline:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.4); }
+    .hero-stats {
+      display: flex;
+      gap: 3rem;
+      margin-top: 4rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .hero-stats div { text-align: center; }
+    .hero-stats .num { font-size: 2rem; font-weight: 800; color: var(--white); }
+    .hero-stats .label { font-size: 0.8rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 1px; }
+
+    /* COMBINED SHOWCASE */
+    .showcase { background: var(--slate-50); }
+    .showcase-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 2.5rem;
+    }
+    .showcase-tabs button {
+      padding: 0.7rem 2rem;
+      border-radius: 100px;
+      border: 1.5px solid var(--slate-200);
+      background: var(--white);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--slate-600);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .showcase-tabs button.active, .showcase-tabs button:hover {
+      border-color: var(--green-500);
+      background: var(--green-50);
+      color: var(--green-700);
+    }
+    .showcase-card {
+      display: none;
+      gap: 2rem;
+    }
+    .showcase-card.active { display: grid; grid-template-columns: 1.2fr 1fr; }
+    @media (max-width: 768px) { .showcase-card.active { grid-template-columns: 1fr; } }
+    .showcase-image {
+      position: relative;
+    }
+    .showcase-image img {
+      width: 100%;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .showcase-image .detection-badge {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      background: rgba(0,0,0,0.75);
+      color: var(--white);
+      padding: 0.35rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      backdrop-filter: blur(4px);
+    }
+    .showcase-image .bbox-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+    .showcase-image .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.75rem;
+      color: var(--slate-500);
+    }
+    .showcase-image .legend-item .swatch {
+      width: 12px; height: 12px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+    .showcase-pairs { display: flex; flex-direction: column; gap: 0.85rem; }
+    .qa-item {
+      background: var(--white);
+      border: 1px solid var(--slate-100);
+      border-radius: 14px;
+      padding: 1.1rem 1.25rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    }
+    .qa-item .q-text {
+      background: #e8f5e9;
+      padding: 0.55rem 0.9rem;
+      border-radius: 12px 12px 4px 12px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      line-height: 1.45;
+      color: #1b5e20;
+      margin-bottom: 0.5rem;
+      display: inline-block;
+      max-width: 95%;
+    }
+    .qa-item.action .q-text { background: #fff3e0; color: #e65100; }
+    .qa-item.prevention .q-text { background: #e3f2fd; color: #0d47a1; }
+    .qa-item .q-label {
+      font-size: 0.62rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--green-600);
+      margin-bottom: 0.15rem;
+    }
+    .qa-item.action .q-label { color: var(--earth-500); }
+    .qa-item.prevention .q-label { color: #1976d2; }
+    .qa-item .a-text {
+      padding: 0.25rem 0.2rem 0 0.2rem;
+      font-size: 0.85rem;
+      color: var(--slate-600);
+      line-height: 1.55;
+    }
+
+    /* MISSION - compact */
+    .mission { background: var(--white); padding: 3rem 0; }
+    .mission-row {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+    .mission-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-100);
+      padding: 0.75rem 1.5rem;
+      border-radius: 100px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .mission-pill strong { color: var(--green-700); }
+
+    /* ARCHITECTURE */
+    .arch { background: var(--slate-50); }
+    .arch-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      margin: 3rem auto 0;
+      max-width: 880px;
+    }
+    .arch-flow .box {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+      padding: 1rem 1.5rem;
+      text-align: center;
+      min-width: 120px;
+      flex: 1;
+    }
+    .arch-flow .box .icon-big { font-size: 1.6rem; display: block; margin-bottom: 0.3rem; }
+    .arch-flow .box .name { font-weight: 600; font-size: 0.85rem; }
+    .arch-flow .box .detail { font-size: 0.7rem; color: var(--slate-500); margin-top: 0.15rem; }
+    .arch-flow .arrow { font-size: 1.4rem; color: var(--slate-300); font-weight: 300; }
+    .arch-code {
+      max-width: 680px;
+      margin: 2.5rem auto 0;
+      background: var(--slate-800);
+      color: var(--green-300);
+      padding: 1.25rem 1.5rem;
+      border-radius: var(--radius);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      line-height: 1.6;
+    }
+
+    /* DATASET STATS */
+    .stats { background: var(--green-900); color: var(--white); }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 2rem;
+      text-align: center;
+      margin: 3rem 0;
+    }
+    .stats-grid .num { font-size: 2.8rem; font-weight: 900; }
+    .stats-grid .label { font-size: 0.85rem; color: rgba(255,255,255,0.6); margin-top: 0.2rem; }
+    .stats-chart-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    @media (max-width: 640px) { .stats-chart-grid { grid-template-columns: 1fr; } }
+    .chart-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+    .chart-card h4 { font-size: 0.9rem; margin-bottom: 1rem; color: rgba(255,255,255,0.7); }
+    .bar-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.5rem;
+    }
+    .bar-item .bar-label {
+      width: 80px;
+      font-size: 0.78rem;
+      text-align: right;
+      color: rgba(255,255,255,0.7);
+      flex-shrink: 0;
+    }
+    .bar-item .bar-track {
+      flex: 1;
+      height: 20px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .bar-item .bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      background: linear-gradient(90deg, var(--green-500), #4ade80);
+    }
+    .bar-item .bar-count {
+      width: 50px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.5);
+    }
+
+    /* TECH */
+    .tech { background: var(--slate-50); }
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .tech-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      text-align: center;
+    }
+    .tech-card .emoji { font-size: 2rem; display: block; margin-bottom: 0.4rem; }
+    .tech-card h4 { font-size: 0.95rem; margin-bottom: 0.3rem; }
+    .tech-card p { font-size: 0.8rem; color: var(--slate-500); }
+
+    /* HOW BUILT */
+    .built { background: var(--white); }
+    .built-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    .step-card { text-align: center; padding: 1.5rem 1rem; }
+    .step-card .step-num {
+      width: 36px; height: 36px;
+      line-height: 36px;
+      border-radius: 50%;
+      background: var(--green-100);
+      color: var(--green-700);
+      font-weight: 800;
+      font-size: 1rem;
+      margin: 0 auto 0.8rem;
+    }
+    .step-card h4 { font-size: 0.95rem; }
+    .step-card p { font-size: 0.85rem; color: var(--slate-500); margin-top: 0.3rem; }
+
+    /* FOOTER */
+    footer {
+      background: var(--slate-900);
+      color: rgba(255,255,255,0.5);
+      padding: 3rem 0;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+    footer a { color: var(--green-300); }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="container">
+    <div class="logo">Ghana<span>Agri</span>VQA</div>
+    <div class="links">
+      <a href="#showcase">Demo</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#dataset">Dataset</a>
+      <a href="#tech">Tech</a>
+      <a href="https://huggingface.co/datasets/toufiqmusah/GhanaAgricVQA-Dataset" class="nav-cta" target="_blank">Download Dataset</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge">Built for smallholder farmers in Ghana</div>
+    <h1>Crop disease<br><span>detection + advisory</span><br>in one system</h1>
+    <p>
+      Visual Question Answering and Detection of crop diseases for maize, pepper, and tomato — 
+      point your phone at a sick plant, and the system tells you what disease it is, exactly 
+      where on the leaf it is, and what to do about it.
+    </p>
+    <div class="hero-actions">
+      <a href="https://huggingface.co/datasets/toufiqmusah/GhanaAgricVQA-Dataset" class="btn btn-primary" target="_blank">&#8595; Download Dataset</a>
+      <a href="#showcase" class="btn btn-outline">See it in action &darr;</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="num">2,361</div><div class="label">VQA Pairs</div></div>
+      <div><div class="num">787</div><div class="label">Images</div></div>
+      <div><div class="num">41K</div><div class="label">Bounding Boxes</div></div>
+      <div><div class="num">23</div><div class="label">Disease Classes</div></div>
+      <div><div class="num">3</div><div class="label">Crops</div></div>
+      <div><div class="num">2</div><div class="label">Languages</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMBINED DETECTION + VQA SHOWCASE -->
+<section class="showcase" id="showcase">
+  <div class="container">
+    <h2>See It In Action</h2>
+    <p class="section-subtitle">
+      Each image is <strong>detected</strong> (bounding boxes + disease labels) and then 
+      <strong>interpreted</strong> (identification &rarr; action &rarr; prevention advice). 
+      Click a crop to see the full pipeline output.
+    </p>
+
+    <div class="showcase-tabs">
+      <button class="active" data-crop="maize">&#127805; Maize</button>
+      <button data-crop="pepper">&#127817; Pepper</button>
+      <button data-crop="tomato">&#127813; Tomato</button>
+    </div>
+
+    <div id="showcaseContainer"></div>
+  </div>
+</section>
+
+<!-- MISSION - compact -->
+<section class="mission" id="mission">
+  <div class="container">
+    <p class="section-subtitle" style="margin-bottom:1rem;">
+      Smallholder farmers in sub-Saharan Africa lose up to <strong>40% of yields</strong> to disease. 
+      Most lack access to extension officers. We're building a tool that both <strong>sees</strong> the problem 
+      and <strong>tells</strong> the farmer what to do — in one shot.
+    </p>
+    <div class="mission-row">
+      <span class="mission-pill">🌾 <strong>2,361</strong> expert-grounded QA pairs</span>
+      <span class="mission-pill">&#9632;&#9632; <strong>41K</strong> bounding box annotations</span>
+      <span class="mission-pill">🌍 <strong>Ghana-specific</strong> crops &amp; diseases</span>
+      <span class="mission-pill">&#x2c;Twi <strong>+ EN</strong> bilingual</span>
+      <span class="mission-pill">🔓 <strong>Open</strong> dataset on HF Hub</span>
+    </div>
+  </div>
+</section>
+
+<!-- ARCHITECTURE -->
+<section class="arch" id="architecture">
+  <div class="container">
+    <h2>Pipeline Architecture</h2>
+    <p class="section-subtitle">Two models, one output: detection localises, VQA interprets.</p>
+
+    <div class="arch-flow">
+      <div class="box">
+        <span class="icon-big">&#127794;</span>
+        <span class="name">Input Image</span>
+        <span class="detail">Farmer's crop photo</span>
+      </div>
+      <span class="arrow">&rarr;</span>
+      <div class="box" style="border-color:var(--green-500);border-width:2px;">
+        <span class="icon-big">&#9632;&#9632;</span>
+        <span class="name">DETR</span>
+        <span class="detail">Object detection</span>
+      </div>
+      <span class="arrow">&rarr;</span>
+      <div class="box" style="border-color:#3b82f6;border-width:2px;">
+        <span class="icon-big">&#129302;</span>
+        <span class="name">MiniCPM + DINOv3</span>
+        <span class="detail">VQA reasoning</span>
+      </div>
+      <span class="arrow">&rarr;</span>
+      <div class="box" style="background:var(--green-100);border-color:var(--green-600);">
+        <span class="icon-big">&#128172;</span>
+        <span class="name">Answer</span>
+        <span class="detail">Text + bbox references</span>
+      </div>
+    </div>
+
+    <div class="arch-code">
+<span style="color:#93c5fd;"># Inference pseudocode</span>
+image = load("crop_photo.jpg")
+
+<span style="color:#93c5fd;"># Step 1 — DETR finds diseased regions</span>
+detections = detr_model(image)
+<span style="color:#64748b;"># [{bbox: [120,80,200,180], class: "Early Blight", score: 0.91}, ...]</span>
+
+<span style="color:#93c5fd;"># Step 2 — VQA reasons over image + detections + question</span>
+answer = minicpm_vqa(image, detections, question)
+<span style="color:#64748b;"># "This looks like Early Blight caused by Alternaria solani. Remove affected leaves..."</span>
+    </div>
+  </div>
+</section>
+
+<!-- DATASET STATS -->
+<section class="stats" id="dataset">
+  <div class="container">
+    <h2 style="color:var(--white);">Dataset</h2>
+    <p class="section-subtitle" style="color:rgba(255,255,255,0.5);">4,902 RAIL Ghana images converted to COCO format with 23 disease classes, enriched with 2,361 expert-grounded VQA pairs.</p>
+
+    <div class="stats-grid" id="bigStats"></div>
+
+    <div class="stats-chart-grid">
+      <div class="chart-card">
+        <h4>Disease Classes by Crop</h4>
+        <div id="cropChart"></div>
+      </div>
+      <div class="chart-card">
+        <h4>VQA Pairs by Type</h4>
+        <div id="vqaTypeChart"></div>
+      </div>
+      <div class="chart-card">
+        <h4>Top Disease Classes</h4>
+        <div id="diseaseChart"></div>
+      </div>
+      <div class="chart-card">
+        <h4>COCO Dataset Splits</h4>
+        <div id="splitChart"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECH STACK -->
+<section class="tech" id="tech">
+  <div class="container">
+    <h2>Technology Stack</h2>
+    <p class="section-subtitle">Open models, commodity hardware, fully reproducible.</p>
+    <div class="tech-grid">
+      <div class="tech-card"><span class="emoji">🧠</span><h4>MiniCPM</h4><p>Language backbone for VQA reasoning</p></div>
+      <div class="tech-card"><span class="emoji">👁️</span><h4>DINOv3</h4><p>Vision encoder for disease patterns</p></div>
+      <div class="tech-card"><span class="emoji">📦</span><h4>DETR</h4><p>Transformer object detection</p></div>
+      <div class="tech-card"><span class="emoji">🤖</span><h4>Qwen3.5-9B</h4><p>VQA dataset generation via Ollama</p></div>
+      <div class="tech-card"><span class="emoji">🗄️</span><h4>Hugging Face</h4><p>Dataset hosting + built-in images</p></div>
+
+    </div>
+  </div>
+</section>
+
+<!-- HOW BUILT -->
+<section class="built" id="built">
+  <div class="container">
+    <h2>How the Dataset Was Built</h2>
+    <p class="section-subtitle">From raw annotations to expert-grounded VQA in four steps.</p>
+    <div class="built-steps">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <h4>COCO Conversion</h4>
+        <p>41K bounding boxes from Train.csv &rarr; COCO JSON with 23 classes across maize, pepper, and tomato.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <h4>Knowledge Base</h4>
+        <p>Expert disease profiles for all 23 classes covering symptoms, treatments, and prevention.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <h4>Qwen3.5 Generation</h4>
+        <p>KB-grounded prompts &rarr; 3 QA pairs per image (identify, act, prevent) with Twi translations.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">4</div>
+        <h4>HF Push</h4>
+        <p>85/15 train-test split, dataset card, sample images. Available at toufiqmusah/GhanaAgricVQA-Dataset.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <p>
+      <strong>GhanaAgriVQA</strong> &mdash; Built for smallholder farmers in Ghana.<br>
+      Dataset: <a href="https://huggingface.co/datasets/toufiqmusah/GhanaAgricVQA-Dataset" target="_blank">Hugging Face</a> &middot;
+      Code: <a href="#">GitHub</a> &middot;
+      License: CC-BY 4.0
+    </p>
+    <p style="margin-top:0.5rem;font-size:0.75rem;">&copy; 2026 Toufiq Musah &amp; Contributors</p>
+  </div>
+</footer>
+
+<script>
+// ── DATA ──
+const SHOWCASE = {
+  maize: {
+    detImg: 'detections/maize_vqa_sample_det.jpg',
+    rawImg: 'images/maize_sample.jpg',
+    bboxCount: 11,
+    diseases: ['Common Rust', 'Cercospora Leaf Spot'],
+    classes: ['Corn_Common_Rust', 'Corn_Cercospora_Leaf_Spot'],
+    legend: [
+      { label: 'Common Rust', color: '#FF6B6B' },
+      { label: 'Cercospora Leaf Spot', color: '#4ECDC4' },
+    ],
+    pairs: [
+      { type: 'identification', question: 'What disease is on my corn leaves?', answer: 'You see those reddish-brown spots and long gray patches on your maize leaves? That is Common Rust and Cercospora Leaf Spot. Both are fungal and will spread if you do nothing.' },
+      { type: 'action', question: 'How do I treat these spots?', answer: 'Cut off the worst-affected leaves and burn them. Spray with chlorothalonil or mancozeb — cover both sides of the leaves. If a plant is badly infected, pull it out before it spreads to neighbours.' },
+      { type: 'prevention', question: 'What to do next season?', answer: 'After harvest, clear the field — do not leave old stalks standing. Plant a different crop like cassava or groundnuts in that spot next season. Use certified seed if you can find it.' },
+    ]
+  },
+  pepper: {
+    detImg: 'detections/pepper_vqa_sample_det.jpg',
+    rawImg: 'images/pepper_sample.jpg',
+    bboxCount: 1,
+    diseases: ['Leaf Curl'],
+    classes: ['Pepper_Leaf_Curl'],
+    legend: [
+      { label: 'Leaf Curl', color: '#FF6B6B' },
+    ],
+    pairs: [
+      { type: 'identification', question: 'My pepper leaves are curling and looking wrinkled. What is causing this?', answer: 'That is Pepper Leaf Curl — and it is everywhere in Ghana right now. See how the top young leaves are curling up like a spoon? The whole plant will stay small. Small whiteflies spread this virus.' },
+      { type: 'action', question: 'What to do immediately to stop the spread?', answer: 'Nothing will cure this once the plant has it. Your best move: pull out the sick plants, bag them, and bury them away from the field. Spray the rest with neem oil to keep whiteflies off.' },
+      { type: 'prevention', question: 'How can I prevent leaf curl in my next farm?', answer: 'Next time, buy pepper seedlings from a trusted source — not market-saved seed. Cover young plants with fine netting for the first month. Plant a few rows of maize around the field; whiteflies do not like crossing it.' },
+    ]
+  },
+  tomato: {
+    detImg: 'detections/tomato_vqa_sample_det.jpg',
+    rawImg: 'images/tomato_sample.jpg',
+    bboxCount: 10,
+    diseases: ['Early Blight'],
+    classes: ['Tomato_Early_Blight'],
+    legend: [
+      { label: 'Early Blight', color: '#FF6B6B' },
+    ],
+    pairs: [
+      { type: 'identification', question: 'What disease is affecting my tomato leaves?', answer: 'That is Early Blight — a fungus. Look at the lower leaves: dark brown spots with rings inside, like a target. The leaves around the spots turn yellow. It always starts at the bottom and works up.' },
+      { type: 'action', question: 'How do I treat the infected leaves now?', answer: 'Start by stripping off the bottom leaves that have spots — do not leave them on the ground. Spray with chlorothalonil or mancozeb every week. When you water, pour at the base, not over the leaves.' },
+      { type: 'prevention', question: 'How do I stop this next season?', answer: 'Do not plant tomatoes in the same place two years running — the fungus stays in the soil. Put dry grass or plastic mulch around the plants to stop rain from splashing soil onto the leaves.' },
+    ]
+  }
+};
+
+const BIG_STATS = [
+  { num: '2,361', label: 'VQA Pairs' },
+  { num: '787', label: 'QA-Annotated Images' },
+  { num: '41,029', label: 'Bounding Boxes' },
+  { num: '23', label: 'Disease Classes' },
+
+  { num: '3', label: 'Crops (Maize, Pepper, Tomato)' },
+  { num: '2', label: 'Languages (EN + Twi)' },
+];
+
+const CROP_DATA = [
+  { label: 'Maize', count: 5 }, { label: 'Pepper', count: 10 }, { label: 'Tomato', count: 8 },
+];
+const VQA_TYPES = [
+  { label: 'Identification', count: 787 },
+  { label: 'Action', count: 787 },
+  { label: 'Prevention', count: 787 },
+];
+const DISEASE_DATA = [
+  { label: 'Pepper Leaf Curl', count: 1200 }, { label: 'Tomato Late Blight', count: 980 },
+  { label: 'Pepper Septoria', count: 850 }, { label: 'Maize Streak', count: 720 },
+  { label: 'Tomato Early Blight', count: 650 }, { label: 'Pepper Bacterial Spot', count: 580 },
+  { label: 'Maize Rust', count: 510 }, { label: 'Others', count: 600 },
+];
+const SPLIT_DATA = [
+  { label: 'Train', count: 3921 }, { label: 'Valid', count: 490 }, { label: 'Test', count: 491 },
+];
+
+// ── RENDER SHOWCASE ──
+function renderShowcase(cropKey) {
+  const d = SHOWCASE[cropKey];
+  const container = document.getElementById('showcaseContainer');
+  const typeLabels = { identification: 'IDENTIFICATION', action: 'ACTION', prevention: 'PREVENTION' };
+
+  container.innerHTML = `
+    <div class="showcase-card active">
+      <div class="showcase-image">
+        <img src="${d.detImg}" alt="${cropKey} detection + VQA sample">
+        <div class="detection-badge">${d.bboxCount} detection${d.bboxCount > 1 ? 's' : ''}: ${d.diseases.join(', ')}</div>
+        <div class="bbox-legend">
+          ${d.legend.map(l => `
+            <span class="legend-item">
+              <span class="swatch" style="background:${l.color}"></span>
+              ${l.label}
+            </span>
+          `).join('')}
+        </div>
+      </div>
+      <div class="showcase-pairs">
+        ${d.pairs.map(p => `
+          <div class="qa-item ${p.type}">
+            <div class="q-label">${typeLabels[p.type] || p.type}</div>
+            <div class="q-text">${p.question}</div>
+            <div class="a-text">${p.answer}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+(function() {
+  renderShowcase('maize');
+  document.querySelectorAll('.showcase-tabs button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelector('.showcase-tabs button.active').classList.remove('active');
+      btn.classList.add('active');
+      renderShowcase(btn.dataset.crop);
+    });
+  });
+})();
+
+// ── RENDER STATS ──
+function renderBars(containerId, data, color = '#22c55e', maxCount) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  const max = maxCount || Math.max(...data.map(d => d.count));
+  container.innerHTML = data.map(d => {
+    const pct = (d.count / max) * 100;
+    return `
+      <div class="bar-item">
+        <span class="bar-label">${d.label}</span>
+        <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:linear-gradient(90deg,${color},${color}dd);"></div></div>
+        <span class="bar-count">${d.count.toLocaleString()}</span>
+      </div>
+    `;
+  }).join('');
+}
+
+(function() {
+  const stats = document.getElementById('bigStats');
+  BIG_STATS.forEach(s => {
+    const div = document.createElement('div');
+    div.innerHTML = `<div class="num">${s.num}</div><div class="label">${s.label}</div>`;
+    stats.appendChild(div);
+  });
+  renderBars('cropChart', CROP_DATA, '#22c55e');
+  renderBars('vqaTypeChart', VQA_TYPES, '#f59e0b');
+  renderBars('diseaseChart', DISEASE_DATA, '#3b82f6');
+  renderBars('splitChart', SPLIT_DATA, '#a78bfa');
+})();
+</script>
+</body>
+</html>

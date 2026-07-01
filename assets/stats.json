@@ -1,0 +1,67 @@
+{
+  "total_images": 3921,
+  "total_annotations": 32950,
+  "total_classes": 23,
+  "vqa_pairs": 2361,
+  "vqa_images": 787,
+  "class_distribution": {
+    "Tomato_Septoria": 5281,
+    "Corn_Cercospora_Leaf_Spot": 5126,
+    "Tomato_Late_Blight": 3197,
+    "Corn_Streak": 2487,
+    "Tomato_Healthy": 2348,
+    "Pepper_Septoria": 1888,
+    "Pepper_Leaf_Mosaic": 1735,
+    "Tomato_Early_Blight": 1559,
+    "Pepper_Bacterial_Spot": 1487,
+    "Corn_Common_Rust": 1298,
+    "Corn_Healthy": 1279,
+    "Pepper_Leaf_Curl": 1198,
+    "Tomato_Fusarium": 708,
+    "Pepper_Healthy": 603,
+    "Pepper_Late_Blight": 491,
+    "Tomato_Bacterial_Spot": 425,
+    "Pepper_Leaf_Blight": 415,
+    "Pepper_Fusarium": 383,
+    "Pepper_Cercospora": 371,
+    "Tomato_Leaf_Curl": 367,
+    "Corn_Northern_Leaf_Blight": 114,
+    "Tomato_Mosaic": 110,
+    "Pepper_Early_Blight": 80
+  },
+  "crop_distribution": {
+    "Maize": 9025,
+    "Pepper": 8048,
+    "Tomato": 11647,
+    "Healthy": 4230
+  },
+  "vqa_type_distribution": {
+    "identification": 787,
+    "action": 787,
+    "prevention": 787
+  },
+  "vqa_crop_distribution": {
+    "pepper": 1149,
+    "maize": 660,
+    "tomato": 552
+  },
+  "splits": {
+    "train": {
+      "images": 3921,
+      "annotations": 32950
+    },
+    "valid": {
+      "images": 490,
+      "annotations": 4113
+    },
+    "test": {
+      "images": 491,
+      "annotations": 3966
+    }
+  },
+  "coco_splits": {
+    "train": 3921,
+    "valid": 490,
+    "test": 491
+  }
+}

@@ -1,0 +1,68 @@
+[
+  {
+    "image": "detections/id_exvg7o_det.jpg",
+    "image_id": "id_exvg7o",
+    "categories": [
+      "Pepper_Septoria",
+      "Tomato_Late_Blight",
+      "Tomato_Septoria",
+      "Pepper_Late_Blight"
+    ],
+    "bbox_count": 80
+  },
+  {
+    "image": "detections/id_uh5huy_det.jpg",
+    "image_id": "id_uh5huy",
+    "categories": [
+      "Tomato_Late_Blight",
+      "Tomato_Septoria",
+      "Pepper_Septoria",
+      "Pepper_Late_Blight"
+    ],
+    "bbox_count": 88
+  },
+  {
+    "image": "detections/id_g7irrp_det.jpg",
+    "image_id": "id_g7irrp",
+    "categories": [
+      "Pepper_Septoria",
+      "Tomato_Late_Blight",
+      "Tomato_Septoria",
+      "Pepper_Late_Blight"
+    ],
+    "bbox_count": 74
+  },
+  {
+    "image": "detections/id_svy62f_det.jpg",
+    "image_id": "id_svy62f",
+    "categories": [
+      "Tomato_Late_Blight",
+      "Tomato_Septoria",
+      "Pepper_Septoria",
+      "Pepper_Late_Blight"
+    ],
+    "bbox_count": 66
+  },
+  {
+    "image": "detections/id_5zqdfr_det.jpg",
+    "image_id": "id_5zqdfr",
+    "categories": [
+      "Tomato_Late_Blight",
+      "Tomato_Septoria",
+      "Pepper_Septoria",
+      "Pepper_Late_Blight"
+    ],
+    "bbox_count": 70
+  },
+  {
+    "image": "detections/id_fn2pgw_det.jpg",
+    "image_id": "id_fn2pgw",
+    "categories": [
+      "Tomato_Late_Blight",
+      "Tomato_Septoria",
+      "Pepper_Septoria",
+      "Pepper_Late_Blight"
+    ],
+    "bbox_count": 74
+  }
+]
